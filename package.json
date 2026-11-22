@@ -5,13 +5,15 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href /four-wins/ && node scripts/copy-test-reports.mjs",
+    "pages": "ng build --configuration production --base-href /four-wins/ && node tests/publish.mjs",
     "watch": "ng build --watch --configuration development",
-    "unit": "vitest run --reporter=html --outputFile=test-report/unit/index.html --reporter=default",
-    "e2e": "playwright test",
-    "check": "pnpm unit && pnpm e2e"
+    "unit": "vitest run tests/unit --reporter=html --outputFile=tests/report/unit/index.html --reporter=default",
+    "e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "check": "pnpm unit && pnpm e2e",
+    "format": "prettier --check site tests"
   },
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@10.1.0",
   "dependencies": {
     "@angular/animations": "^22.2.3",

@@ -14,9 +14,9 @@ import {
   getValidColumns,
   isBoardFull,
   opponent,
-} from '../src/app/game/game-logic';
-import { COLS, ROWS } from '../src/app/game/game.types';
-import type { Board, Player } from '../src/app/game/game.types';
+} from '../../site/app/game/game-logic';
+import { COLS, ROWS } from '../../site/app/game/game.types';
+import type { Board, Player } from '../../site/app/game/game.types';
 
 function boardWith(cells: ReadonlyArray<[number, number, Player]>): Board {
   const board = createEmptyBoard();

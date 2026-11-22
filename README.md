@@ -1,23 +1,20 @@
-﻿# Four Wins
+# Four Wins
 
-Vier gewinnt im Browser (Angular 22, NgRx Signals) — 1 VS 1 am selben Gerät oder gegen eine KI, inklusive dunklem Power-Stein.
+Vier gewinnt im Browser (Angular, NgRx Signals) — 1 gegen 1 am selben Gerät oder
+gegen eine KI, inklusive dunklem Power-Stein.
 
-## Struktur
+## Aufbau
 
-| Datei/Ordner | Zweck |
+| Pfad | Zweck |
 | --- | --- |
-| `src/app/app.component.*` | UI: Toolbar, Modus-Auswahl, Spielfeld, Spielstand, Footer |
-| `src/app/app.config.ts` | Angular-Provider (zoneless, Animations) |
-| `src/app/game/game.types.ts` | Typen: Board, Player, GameMode, GameStatus |
-| `src/app/game/game-logic.ts` | Reine Spiellogik: Züge, Siegerkennung, KI (Minimax) |
-| `src/app/game/game.store.ts` | Spielzustand (@ngrx/signals) |
-| `src/styles.css` | Angular-Material-Theme, globale Basis |
-| `test/game-logic.test.ts` | Unit-Tests der Spiellogik (Vitest) |
-| `test/index.html` | Übersichtsseite der Test-Reports |
-| `e2e/game.spec.ts` | E2E-Tests (Playwright, mit Video) |
-| `scripts/copy-test-reports.mjs` | Kopiert Test-Reports in den Pages-Build |
-| `docs/` | RELEASE-NOTES.md, openapi.yaml |
-| `start.sh` | Installiert Abhängigkeiten und startet den Dev-Server |
+| `site/` | Quellcode der App (Angular) |
+| `public/` | Unveränderte Dateien, die 1:1 in den Build kopiert werden (Icon, Favicon) |
+| `tests/` | Unit- und E2E-Tests, Reports und Report-Übersicht |
+| `dist/` | Build-Ergebnis, entsteht bei `pnpm build` (nicht im Repo) |
+
+Die Konfigurationsdateien im Wurzelverzeichnis (`angular.json`, `package.json`,
+`pnpm-lock.yaml`, `tsconfig*.json`) gehören dorthin: Angular CLI, pnpm und der
+TypeScript-Server suchen sie ausschließlich im Projekt-Wurzelverzeichnis.
 
 ## Lokal starten
 
@@ -25,15 +22,28 @@ Vier gewinnt im Browser (Angular 22, NgRx Signals) — 1 VS 1 am selben Gerät o
 ./start.sh   # oder: pnpm install && pnpm start
 ```
 
-Danach http://localhost:4200 öffnen.
+Danach <http://localhost:4200> öffnen. `start.sh` installiert die
+Abhängigkeiten, wenn `node_modules` noch fehlt.
 
 ## Tests
 
 ```sh
-pnpm unit          # Unit-Tests (Vitest) → test-report/unit/
-pnpm e2e           # E2E-Tests (Playwright, Video) → test-report/e2e/
+pnpm install
+pnpm unit          # Vitest, Report: tests/report/unit/index.html
+pnpm e2e           # Playwright mit Video, Report: tests/report/e2e/index.html
 pnpm check         # beides
-pnpm build:pages   # Produktiv-Build, kopiert die Reports nach dist/.../test/
+pnpm format        # Prettier-Prüfung
+pnpm pages         # Produktiv-Build für GitHub Pages inklusive Reports
 ```
 
-Live-Version: https://suadin.github.io/four-wins/ (Test-Reports dort unter `test/`, im Footer verlinkt.)
+## Veröffentlichen
+
+Jeder Push auf `main` lässt die Workflows testen und die Seite nach GitHub Pages
+deployen. Die Reports landen im Build unter `test/` und sind im Footer der Seite
+verlinkt.
+
+Live: <https://suadin.github.io/four-wins/>
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).

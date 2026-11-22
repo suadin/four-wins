@@ -63,19 +63,30 @@ export function getAvailableRow(board: Board, col: number): number {
 }
 
 /** Returns a new board with the piece dropped, or null if the column is full. */
-export function dropPiece(board: Board, col: number, player: Player): { board: Board; row: number } | null {
+export function dropPiece(
+  board: Board,
+  col: number,
+  player: Player,
+): { board: Board; row: number } | null {
   const row = getAvailableRow(board, col);
   if (row < 0) {
     return null;
   }
   const next: Board = board.map((cells, rowIndex) =>
-    rowIndex === row ? cells.map((cell, colIndex) => (colIndex === col ? player : cell)) : cells.slice(),
+    rowIndex === row
+      ? cells.map((cell, colIndex) => (colIndex === col ? player : cell))
+      : cells.slice(),
   );
   return { board: next, row };
 }
 
 /** Returns the enemy discs in the eight cells around (row, col). Empty cells are ignored. */
-export function findEnemyNeighbours(board: Board, row: number, col: number, player: Player): CellPosition[] {
+export function findEnemyNeighbours(
+  board: Board,
+  row: number,
+  col: number,
+  player: Player,
+): CellPosition[] {
   const other = opponent(player);
   const cells: CellPosition[] = [];
   for (const [dr, dc] of NEIGHBOURS) {
@@ -94,7 +105,9 @@ export function findEnemyNeighbours(board: Board, row: number, col: number, play
 /** Returns a new board in which the single disc at (row, col) now belongs to `player`. */
 export function convertDisc(board: Board, row: number, col: number, player: Player): Board {
   return board.map((cells, rowIndex) =>
-    rowIndex === row ? cells.map((cell, colIndex) => (colIndex === col ? player : cell)) : cells.slice(),
+    rowIndex === row
+      ? cells.map((cell, colIndex) => (colIndex === col ? player : cell))
+      : cells.slice(),
   );
 }
 
@@ -102,7 +115,12 @@ export function convertDisc(board: Board, row: number, col: number, player: Play
  * Returns the enemy disc around (row, col) that is worth the most to convert, measured by the
  * board evaluation, or null when no enemy disc surrounds it.
  */
-export function findConversionTarget(board: Board, row: number, col: number, player: Player): CellPosition | null {
+export function findConversionTarget(
+  board: Board,
+  row: number,
+  col: number,
+  player: Player,
+): CellPosition | null {
   let best: CellPosition | null = null;
   let bestValue = -Infinity;
   for (const target of findEnemyNeighbours(board, row, col, player)) {
@@ -238,14 +256,20 @@ export function scorePosition(board: Board, player: Player): number {
   // Horizontal windows
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col <= COLS - 4; col++) {
-      score += scoreWindow([board[row][col], board[row][col + 1], board[row][col + 2], board[row][col + 3]], player);
+      score += scoreWindow(
+        [board[row][col], board[row][col + 1], board[row][col + 2], board[row][col + 3]],
+        player,
+      );
     }
   }
 
   // Vertical windows
   for (let col = 0; col < COLS; col++) {
     for (let row = 0; row <= ROWS - 4; row++) {
-      score += scoreWindow([board[row][col], board[row + 1][col], board[row + 2][col], board[row + 3][col]], player);
+      score += scoreWindow(
+        [board[row][col], board[row + 1][col], board[row + 2][col], board[row + 3][col]],
+        player,
+      );
     }
   }
 
@@ -253,7 +277,12 @@ export function scorePosition(board: Board, player: Player): number {
   for (let row = 0; row <= ROWS - 4; row++) {
     for (let col = 0; col <= COLS - 4; col++) {
       score += scoreWindow(
-        [board[row][col], board[row + 1][col + 1], board[row + 2][col + 2], board[row + 3][col + 3]],
+        [
+          board[row][col],
+          board[row + 1][col + 1],
+          board[row + 2][col + 2],
+          board[row + 3][col + 3],
+        ],
         player,
       );
     }
@@ -263,7 +292,12 @@ export function scorePosition(board: Board, player: Player): number {
   for (let row = 0; row <= ROWS - 4; row++) {
     for (let col = 3; col < COLS; col++) {
       score += scoreWindow(
-        [board[row][col], board[row + 1][col - 1], board[row + 2][col - 2], board[row + 3][col - 3]],
+        [
+          board[row][col],
+          board[row + 1][col - 1],
+          board[row + 2][col - 2],
+          board[row + 3][col - 3],
+        ],
         player,
       );
     }
@@ -273,12 +307,7 @@ export function scorePosition(board: Board, player: Player): number {
   for (let row = 0; row <= ROWS - BLOCK_SIZE; row++) {
     for (let col = 0; col <= COLS - BLOCK_SIZE; col++) {
       score += scoreBlockWindow(
-        [
-          board[row][col],
-          board[row][col + 1],
-          board[row + 1][col],
-          board[row + 1][col + 1],
-        ],
+        [board[row][col], board[row][col + 1], board[row + 1][col], board[row + 1][col + 1]],
         player,
       );
     }
@@ -440,7 +469,8 @@ export function getAiAction(
       if (!result) {
         continue;
       }
-      const reach = findEnemyNeighbours(board, row, col, aiPlayer).length > 0 ? DARK_CONVERSION_VALUE : 0;
+      const reach =
+        findEnemyNeighbours(board, row, col, aiPlayer).length > 0 ? DARK_CONVERSION_VALUE : 0;
       const value = scorePosition(result.board, aiPlayer) + reach;
       if (!bestDark || value > bestDark.value) {
         bestDark = { column: col, value };

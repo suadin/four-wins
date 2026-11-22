@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "pnpm"
+    "packageManager": "pnpm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -35,13 +36,13 @@
         }
       },
       "root": "",
-      "sourceRoot": "src",
+      "sourceRoot": "site",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
+            "browser": "site/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -49,7 +50,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["site/styles.scss"]
           },
           "configurations": {
             "production": {

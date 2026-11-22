@@ -91,7 +91,10 @@ export const GameStore = signalStore(
   withState(initialState),
   withComputed(({ status, winner, currentPlayer, mode, aiThinking, winType, powers }) => ({
     canPlay: computed(
-      () => status() === 'playing' && !aiThinking() && !(mode() === 'ai' && currentPlayer() === AI_PLAYER),
+      () =>
+        status() === 'playing' &&
+        !aiThinking() &&
+        !(mode() === 'ai' && currentPlayer() === AI_PLAYER),
     ),
     /** True while the player to move still holds their unused dark power disc. */
     hasDarkDisc: computed(() => {
@@ -165,13 +168,22 @@ export const GameStore = signalStore(
 
     /** Plays the AI turn after a human move, including its own dark power disc. */
     const runAiTurn = (): void => {
-      if (store.status() !== 'playing' || store.mode() !== 'ai' || store.currentPlayer() !== AI_PLAYER) {
+      if (
+        store.status() !== 'playing' ||
+        store.mode() !== 'ai' ||
+        store.currentPlayer() !== AI_PLAYER
+      ) {
         return;
       }
       patchState(store, { aiThinking: true });
       setTimeout(() => {
         const power = store.powers()[AI_PLAYER];
-        const action = getAiAction(store.board(), AI_PLAYER, power.armed, !power.spent && power.armed === null);
+        const action = getAiAction(
+          store.board(),
+          AI_PLAYER,
+          power.armed,
+          !power.spent && power.armed === null,
+        );
         if (action?.kind === 'activate' && action.cell) {
           activateDarkDisc(AI_PLAYER, action.cell[0], action.cell[1]);
         } else if (action) {
@@ -183,7 +195,12 @@ export const GameStore = signalStore(
 
     return {
       selectMode(mode: GameMode): void {
-        patchState(store, { ...initialState, board: createEmptyBoard(), powers: createPowers(), mode });
+        patchState(store, {
+          ...initialState,
+          board: createEmptyBoard(),
+          powers: createPowers(),
+          mode,
+        });
       },
       reset(): void {
         patchState(store, {
