@@ -36,11 +36,11 @@ Wesentliche Commits:
 **Ergebnis:** Zwei Siegbedingungen und ein kontrollierbar einsetzbarer
 Power-Stein.
 
-## M3 – Dokumentation und Testvertrag
+## M3 – Dokumentation, Testvertrag und Standard-Experiment
 
 **Status:** abgeschlossen  
-**Zeitraum:** 26.10.–27.10.2026  
-**Commits:** `20aa961` bis `255754f`
+**Zeitraum:** 26.10.–22.11.2026  
+**Commits:** `20aa961` bis `b1af523`
 
 Wesentliche Commits:
 
@@ -48,18 +48,6 @@ Wesentliche Commits:
 - `2749fa7` – Navigation durch Reader-Abschnitte
 - `132f270` – vollständiger Vertragstest mit E2E und Coverage
 - `255754f` – Source Maps vor dem Stoppen des Dev-Servers cachen
-
-**Ergebnis:** Dokumentierte Spiel- und Dokumentationsflächen sowie stabile
-Engine-, Vertrags- und E2E-Tests.
-
-## M4 – Standard-Experiment, Angular Material und Aufräumen
-
-**Status:** abgeschlossen  
-**Zeitraum:** 27.10.–22.11.2026  
-**Commits:** `9e1f9c3` bis `b1af523`
-
-Wesentliche Commits:
-
 - `9e1f9c3` – Basic Specs 1.0.0 und festgepinnte Conformance-Prüfung
 - `145b136` – Update-Workflow und Flottenreport
 - `5fe345e` – Versionsfooter und Changelog-first-Specs
@@ -70,15 +58,15 @@ Wesentliche Commits:
 - `2456590` – Norm/Basic-Specs entfernt, Angular Material und Screencast-Journey
 - `b1af523` – feste Ordner, Lizenz und Skripte vereinheitlicht
 
-**Ergebnis:** Gemeinsame Prüfungen und Versionsanzeigen erprobt, die zusätzliche
-Standard-Schicht wieder entfernt und die App auf Angular Material mit klarer
-Projektstruktur zurückgeführt.
+**Ergebnis:** Dokumentation und Testvertrag als Grundlage für gemeinsame
+Standards angelegt, Basic Specs und Norm erprobt, anschließend wieder entfernt
+und die App auf Angular Material mit klarer Projektstruktur zurückgeführt.
 
 **Erkenntnis:** Norm und Basic Specs haben für diese kleine App mehr indirekte
-Struktur erzeugt, als sie Nutzen gebracht haben. Framework-Bordmittel direkt
-einsetzen; keine eigene Standard-Schicht ohne nachweisbaren Mehrwert.
+Struktur erzeugt, als sie Nutzen gebracht haben. Dokumentation und Testverträge
+bleiben wichtig; die eigene Standard-Schicht nicht.
 
-## M5 – Barrierefreiheit und Spielpflege
+## M4 – Barrierefreiheit und Spielpflege
 
 **Status:** Vorschlag, noch keine Commits  
 **Zeitraum:** ab 22.11.2026
@@ -96,7 +84,7 @@ barrierefrei vermittelt und die KI-Stufen sind dokumentiert und getestet.
 
 ## Regeln
 
-- Issues und Pull Requests referenzieren `M1`–`M5`.
+- Issues und Pull Requests referenzieren `M1`–`M4`.
 - Status, Commit-Bereich und Zeitraum werden bei einem neuen Meilenstein ergänzt.
 - Ein Meilenstein wird erst nach erfüllten Abschlusskriterien geschlossen.
 - Repository-Dokumentation und GitHub-Meilensteine werden synchron gehalten.
