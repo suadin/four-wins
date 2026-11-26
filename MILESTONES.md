@@ -1,12 +1,13 @@
 # Meilensteine
 
 Die Meilensteine folgen der tatsächlichen Git-Historie. Abgeschlossene Phasen
-haben einen eigenen Commit-Bereich; künftige Arbeiten sind ausdrücklich als
-Vorschlag gekennzeichnet.
+haben einen eigenen Commit- und Datumsbereich; künftige Arbeiten sind ausdrücklich
+als Vorschlag gekennzeichnet.
 
 ## M1 – Spielgrundlage
 
 **Status:** abgeschlossen  
+**Zeitraum:** 26.09.2026  
 **Commits:** `c36f52d` bis `d59ed25`
 
 Die ersten fünf Commits bauen die gleiche Grundlage schrittweise auf:
@@ -23,6 +24,7 @@ Veröffentlichung.
 ## M2 – Spielregeln und Power-Stein
 
 **Status:** abgeschlossen  
+**Zeitraum:** 26.09.–16.10.2026  
 **Commits:** `47d7e2f` bis `6aa2df9`
 
 Wesentliche Commits:
@@ -37,6 +39,7 @@ Power-Stein.
 ## M3 – Dokumentation und Testvertrag
 
 **Status:** abgeschlossen  
+**Zeitraum:** 26.10.–27.10.2026  
 **Commits:** `20aa961` bis `255754f`
 
 Wesentliche Commits:
@@ -49,42 +52,36 @@ Wesentliche Commits:
 **Ergebnis:** Dokumentierte Spiel- und Dokumentationsflächen sowie stabile
 Engine-, Vertrags- und E2E-Tests.
 
-## M4 – Basic Specs und CI
+## M4 – Standard-Experiment, Angular Material und Aufräumen
 
 **Status:** abgeschlossen  
-**Commits:** `9e1f9c3` bis `db744f5`
+**Zeitraum:** 27.10.–22.11.2026  
+**Commits:** `9e1f9c3` bis `b1af523`
 
 Wesentliche Commits:
 
 - `9e1f9c3` – Basic Specs 1.0.0 und festgepinnte Conformance-Prüfung
 - `145b136` – Update-Workflow und Flottenreport
 - `5fe345e` – Versionsfooter und Changelog-first-Specs
-- `82147db` – Basic Specs 1.1.1
 - `85dac59` – Basic Specs 1.2.0 synchronisiert
 - `db744f5` – CI-Einstellung kommt aus dem Standard
-
-**Ergebnis:** Gemeinsame Prüfungen, Versionsanzeige und automatisierte
-Standard-Updates.
-
-## M5 – Angular Material und Aufräumen
-
-**Status:** abgeschlossen  
-**Commits:** `d92b533` bis `b1af523`
-
-Wesentliche Commits:
-
 - `d92b533` – Migration auf das Norm-Paket
-- `6d4db9d` – übernommene Norm-Farbpalette
 - `fc34436` – Norm-Version fixiert und CI ergänzt
 - `2456590` – Norm/Basic-Specs entfernt, Angular Material und Screencast-Journey
 - `b1af523` – feste Ordner, Lizenz und Skripte vereinheitlicht
 
-**Ergebnis:** Klare Projektstruktur, Angular-Material-Oberfläche,
-Playwright-Videos und einheitliche Veröffentlichung.
+**Ergebnis:** Gemeinsame Prüfungen und Versionsanzeigen erprobt, die zusätzliche
+Standard-Schicht wieder entfernt und die App auf Angular Material mit klarer
+Projektstruktur zurückgeführt.
 
-## M6 – Barrierefreiheit und Spielpflege
+**Erkenntnis:** Norm und Basic Specs haben für diese kleine App mehr indirekte
+Struktur erzeugt, als sie Nutzen gebracht haben. Framework-Bordmittel direkt
+einsetzen; keine eigene Standard-Schicht ohne nachweisbaren Mehrwert.
 
-**Status:** Vorschlag, noch keine Commits
+## M5 – Barrierefreiheit und Spielpflege
+
+**Status:** Vorschlag, noch keine Commits  
+**Zeitraum:** ab 22.11.2026
 
 Geplante Arbeiten:
 
@@ -99,7 +96,7 @@ barrierefrei vermittelt und die KI-Stufen sind dokumentiert und getestet.
 
 ## Regeln
 
-- Issues und Pull Requests referenzieren `M1`–`M6`.
-- Status und Commit-Bereich werden bei einem neuen Meilenstein ergänzt.
+- Issues und Pull Requests referenzieren `M1`–`M5`.
+- Status, Commit-Bereich und Zeitraum werden bei einem neuen Meilenstein ergänzt.
 - Ein Meilenstein wird erst nach erfüllten Abschlusskriterien geschlossen.
 - Repository-Dokumentation und GitHub-Meilensteine werden synchron gehalten.
