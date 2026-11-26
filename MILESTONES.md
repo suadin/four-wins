@@ -66,10 +66,23 @@ und die App auf Angular Material mit klarer Projektstruktur zurückgeführt.
 Struktur erzeugt, als sie Nutzen gebracht haben. Dokumentation und Testverträge
 bleiben wichtig; die eigene Standard-Schicht nicht.
 
-## M4 – Barrierefreiheit und Spielpflege
+## M4 – Dokumentation und lokaler Pages-Build
+
+**Status:** abgeschlossen  
+**Zeitraum:** 26.11.2026  
+**Commit:** `c1d99c2`
+
+- README auf Start, Aufbau, Tests und Veröffentlichung verkürzt
+- Lokaler `deploy.sh` für den GitHub-Pages-Build ergänzt
+- Dokumentation an die tatsächlichen Skripte angepasst
+
+**Ergebnis:** Veröffentlichung ist lokal kontrollierbar und die README bleibt
+kurz und bedienungsnah.
+
+## M5 – Barrierefreiheit und Spielpflege
 
 **Status:** Vorschlag, noch keine Commits  
-**Zeitraum:** ab 22.11.2026
+**Zeitraum:** ab 26.11.2026
 
 Geplante Arbeiten:
 
@@ -84,7 +97,7 @@ barrierefrei vermittelt und die KI-Stufen sind dokumentiert und getestet.
 
 ## Regeln
 
-- Issues und Pull Requests referenzieren `M1`–`M4`.
+- Issues und Pull Requests referenzieren `M1`–`M5`.
 - Status, Commit-Bereich und Zeitraum werden bei einem neuen Meilenstein ergänzt.
 - Ein Meilenstein wird erst nach erfüllten Abschlusskriterien geschlossen.
 - Repository-Dokumentation und GitHub-Meilensteine werden synchron gehalten.
